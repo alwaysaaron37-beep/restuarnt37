@@ -1,0 +1,70 @@
+def hotel_menu():
+    menu = {
+        "Tiffen Items": {
+            1: {"name": "Idly", "price": 30},
+            2: {"name": "Dosa", "price": 40},
+            3: {"name": "Poori", "price": 50},
+        },
+        "Lunch Meals": {
+            1: {"name": "Veg Meals", "price": 120},
+            2: {"name": "Chicken Meals", "price": 180},
+        },
+        "Juice Items": {
+            1: {"name": "Mango Juice", "price": 60},
+            2: {"name": "Orange Juice", "price": 50},
+            3: {"name": "Apple Juice", "price": 70},
+        },
+        "Snacks": {
+            1: {"name": "Samosa", "price": 20},
+            2: {"name": "Vada", "price": 25},
+            3: {"name": "Pakoda", "price": 40},
+        }
+    }
+
+    total_bill = 0
+    orders = []
+
+    while True:
+        print("\n------ MAIN MENU ------")
+        print("1. Tiffen Items")
+        print("2. Lunch Meals")
+        print("3. Juice Items")
+        print("4. Snacks")
+        print("5. Display Bill & Exit")
+
+        choice = int(input("Enter your choice: "))
+
+        if choice == 5:
+            break
+
+        # Submenu handling
+        categories = list(menu.keys())
+        if 1 <= choice <= 4:
+            category = categories[choice - 1]
+            print(f"\n--- {category} ---")
+            for key, item in menu[category].items():
+                print(f"{key}. {item['name']} - ₹{item['price']}")
+
+            sub_choice = int(input("Choose an item: "))
+
+            if sub_choice in menu[category]:
+                quantity = int(input("Enter quantity: "))
+                item = menu[category][sub_choice]
+                item_price = item["price"] * quantity
+                total_bill += item_price
+                orders.append((item["name"], item["price"], quantity, item_price))
+                print(f"Added {quantity} x {item['name']} = ₹{item_price}")
+            else:
+                print("Invalid item choice!")
+        else:
+            print("Invalid category choice!")
+
+    # Print Bill
+    print("\n------ BILL RECEIPT ------")
+    for item in orders:
+        print(f"{item[0]} - ₹{item[1]} x {item[2]} = ₹{item[3]}")
+    print(f"\nTotal Amount = ₹{total_bill}")
+
+
+# Run program
+hotel_menu()
